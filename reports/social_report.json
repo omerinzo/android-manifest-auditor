@@ -1,0 +1,308 @@
+{
+    "summary": {
+        "package_name": "com.socialnet.app",
+        "version_name": "2.4.1",
+        "version_code": "42",
+        "min_sdk": "23",
+        "target_sdk": "33",
+        "risk_score": 74,
+        "findings_counts": {
+            "critical": 0,
+            "high": 4,
+            "medium": 6,
+            "low": 3
+        },
+        "declared_permissions_count": 6,
+        "insecure_attributes_count": 2,
+        "exported_components_counts": {
+            "activity": 2,
+            "service": 1,
+            "receiver": 0,
+            "provider": 0,
+            "total": 3
+        },
+        "deep_links_count": 2
+    },
+    "permissions": [
+        {
+            "name": "android.permission.INTERNET",
+            "level": "Normal",
+            "risk_score": 3,
+            "category": "Network",
+            "desc_en": "Allows the app to open network sockets. Essential for internet but enables data exfiltration.",
+            "desc_tr": "Uygulamanın ağ bağlantıları açmasına izin verir. İnternet erişimi için temel izindir fakat çalınan verilerin dışarı sızdırılmasını sağlar."
+        },
+        {
+            "name": "android.permission.ACCESS_NETWORK_STATE",
+            "level": "Normal",
+            "risk_score": 1,
+            "category": "NetworkState",
+            "desc_en": "Allows the app to view the status of all network connections.",
+            "desc_tr": "Uygulamanın ağ bağlantılarının durumunu görmesine izin verir."
+        },
+        {
+            "name": "android.permission.CAMERA",
+            "level": "Dangerous",
+            "risk_score": 8,
+            "category": "Camera",
+            "desc_en": "Allows the app to take photos and record videos. Can be used for secret surveillance.",
+            "desc_tr": "Uygulamanın fotoğraf çekmesine ve video kaydetmesine izin verir. Gizli izleme/gözetleme için kullanılabilir."
+        },
+        {
+            "name": "android.permission.READ_CONTACTS",
+            "level": "Dangerous",
+            "risk_score": 7,
+            "category": "Contacts",
+            "desc_en": "Allows the app to read data about contacts stored on the device. Can expose personal networks and names.",
+            "desc_tr": "Uygulamanın cihazda kayıtlı kişi rehberini okumasına izin verir. Sosyal çevrenizin ve isimlerin ifşa edilmesine yol açabilir."
+        },
+        {
+            "name": "android.permission.READ_EXTERNAL_STORAGE",
+            "level": "Dangerous",
+            "risk_score": 6,
+            "category": "Storage",
+            "desc_en": "Allows the app to read from external storage (SD card, files). Exposes private photos, documents, and media.",
+            "desc_tr": "Uygulamanın harici depolamayı (SD kart, dosyalar) okumasına izin verir. Özel fotoğrafları, belgeleri ve medyaları ifşa edebilir."
+        },
+        {
+            "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+            "level": "Dangerous",
+            "risk_score": 6,
+            "category": "Storage",
+            "desc_en": "Allows the app to write to external storage. Can alter, create, or delete user files.",
+            "desc_tr": "Uygulamanın harici depolamaya yazmasına izin verir. Kullanıcı dosyalarını değiştirebilir, oluşturabilir veya silebilir."
+        }
+    ],
+    "insecure_attributes": [
+        {
+            "attribute": "android:allowBackup",
+            "value": "true",
+            "risk_score": 4,
+            "category": "DataSafety",
+            "desc_en": "Backup enabled. App data can be extracted via ADB backup tool, leading to local data leakage.",
+            "desc_tr": "Yedekleme aktif. Uygulama verileri ADB backup ile dışarı çekilebilir, yerel veri sızıntısına yol açabilir."
+        },
+        {
+            "attribute": "android:usesCleartextTraffic",
+            "value": "true",
+            "risk_score": 6,
+            "category": "NetworkSecurity",
+            "desc_en": "Cleartext traffic (HTTP) allowed. Allows unencrypted HTTP traffic, vulnerable to MitM (Man-in-the-Middle) sniffing.",
+            "desc_tr": "Şifresiz trafik (HTTP) izin verilmiş. Şifrelenmemiş ağ iletişimine izin verir, MitM (ortadaki adam) dinlemelerine yol açar."
+        }
+    ],
+    "exported_components": {
+        "activity": [
+            {
+                "name": ".ui.SplashActivity",
+                "type": "activity",
+                "exported": true,
+                "permission": null,
+                "implicit_export": false
+            },
+            {
+                "name": ".ui.DeepLinkActivity",
+                "type": "activity",
+                "exported": true,
+                "permission": null,
+                "implicit_export": false
+            }
+        ],
+        "service": [
+            {
+                "name": ".services.PushNotificationService",
+                "type": "service",
+                "exported": true,
+                "permission": "android.permission.BIND_JOB_SERVICE",
+                "implicit_export": false
+            }
+        ],
+        "receiver": [],
+        "provider": []
+    },
+    "deep_links": [
+        {
+            "activity": ".ui.DeepLinkActivity",
+            "scheme": "socialnet",
+            "host": "socialnet.com",
+            "raw_filter": "<intent-filter xmlns:android=\"http://schemas.android.com/apk/res/android\">\n                <action android:name=\"android.intent.action.VIEW\" />\n                <category android:name=\"android.intent.category.DEFAULT\" />\n                <category android:name=\"android.intent.category.BROWSABLE\" />\n                \n                <data android:scheme=\"socialnet\" />\n                <data android:scheme=\"https\" android:host=\"socialnet.com\" />\n            </intent-filter>"
+        },
+        {
+            "activity": ".ui.DeepLinkActivity",
+            "scheme": "https",
+            "host": "socialnet.com",
+            "raw_filter": "<intent-filter xmlns:android=\"http://schemas.android.com/apk/res/android\">\n                <action android:name=\"android.intent.action.VIEW\" />\n                <category android:name=\"android.intent.category.DEFAULT\" />\n                <category android:name=\"android.intent.category.BROWSABLE\" />\n                \n                <data android:scheme=\"socialnet\" />\n                <data android:scheme=\"https\" android:host=\"socialnet.com\" />\n            </intent-filter>"
+        }
+    ],
+    "all_findings": {
+        "critical": [],
+        "high": [
+            {
+                "title": "Dangerous Permission: CAMERA",
+                "desc": "The app requests a highly sensitive permission: android.permission.CAMERA.\nTR: Uygulama yüksek derecede hassas bir izin istiyor: android.permission.CAMERA.",
+                "details": {
+                    "name": "android.permission.CAMERA",
+                    "level": "Dangerous",
+                    "risk_score": 8,
+                    "category": "Camera",
+                    "desc_en": "Allows the app to take photos and record videos. Can be used for secret surveillance.",
+                    "desc_tr": "Uygulamanın fotoğraf çekmesine ve video kaydetmesine izin verir. Gizli izleme/gözetleme için kullanılabilir."
+                },
+                "remediation": "Check if this permission is strictly necessary. Minimize usage."
+            },
+            {
+                "title": "Insecure Attribute: android:usesCleartextTraffic",
+                "desc": "Cleartext traffic (HTTP) allowed. Allows unencrypted HTTP traffic, vulnerable to MitM (Man-in-the-Middle) sniffing.\nTR: Şifresiz trafik (HTTP) izin verilmiş. Şifrelenmemiş ağ iletişimine izin verir, MitM (ortadaki adam) dinlemelerine yol açar.",
+                "details": {
+                    "attribute": "android:usesCleartextTraffic",
+                    "value": "true",
+                    "risk_score": 6,
+                    "category": "NetworkSecurity",
+                    "desc_en": "Cleartext traffic (HTTP) allowed. Allows unencrypted HTTP traffic, vulnerable to MitM (Man-in-the-Middle) sniffing.",
+                    "desc_tr": "Şifresiz trafik (HTTP) izin verilmiş. Şifrelenmemiş ağ iletişimine izin verir, MitM (ortadaki adam) dinlemelerine yol açar."
+                },
+                "remediation": "Verify if android:usesCleartextTraffic can be set to safe default or overridden via Network Security Config."
+            },
+            {
+                "title": "Unprotected Exported Activity",
+                "desc": "The component .ui.SplashActivity is exported to other apps but has no permission protection.\nTR: .ui.SplashActivity bileşeni dışa aktarılmış ancak herhangi bir izin koruması bulunmuyor.",
+                "details": {
+                    "name": ".ui.SplashActivity",
+                    "type": "activity",
+                    "exported": true,
+                    "permission": null,
+                    "implicit_export": false
+                },
+                "remediation": "Set android:exported='false' if other apps do not need to call it. Otherwise, add android:permission attribute."
+            },
+            {
+                "title": "Unprotected Exported Activity",
+                "desc": "The component .ui.DeepLinkActivity is exported to other apps but has no permission protection.\nTR: .ui.DeepLinkActivity bileşeni dışa aktarılmış ancak herhangi bir izin koruması bulunmuyor.",
+                "details": {
+                    "name": ".ui.DeepLinkActivity",
+                    "type": "activity",
+                    "exported": true,
+                    "permission": null,
+                    "implicit_export": false
+                },
+                "remediation": "Set android:exported='false' if other apps do not need to call it. Otherwise, add android:permission attribute."
+            }
+        ],
+        "medium": [
+            {
+                "title": "Moderate Permission: READ_CONTACTS",
+                "desc": "The app requests access to: android.permission.READ_CONTACTS.\nTR: Uygulama erişim izni istiyor: android.permission.READ_CONTACTS.",
+                "details": {
+                    "name": "android.permission.READ_CONTACTS",
+                    "level": "Dangerous",
+                    "risk_score": 7,
+                    "category": "Contacts",
+                    "desc_en": "Allows the app to read data about contacts stored on the device. Can expose personal networks and names.",
+                    "desc_tr": "Uygulamanın cihazda kayıtlı kişi rehberini okumasına izin verir. Sosyal çevrenizin ve isimlerin ifşa edilmesine yol açabilir."
+                },
+                "remediation": "Limit access. Review if background operations can be avoided."
+            },
+            {
+                "title": "Moderate Permission: READ_EXTERNAL_STORAGE",
+                "desc": "The app requests access to: android.permission.READ_EXTERNAL_STORAGE.\nTR: Uygulama erişim izni istiyor: android.permission.READ_EXTERNAL_STORAGE.",
+                "details": {
+                    "name": "android.permission.READ_EXTERNAL_STORAGE",
+                    "level": "Dangerous",
+                    "risk_score": 6,
+                    "category": "Storage",
+                    "desc_en": "Allows the app to read from external storage (SD card, files). Exposes private photos, documents, and media.",
+                    "desc_tr": "Uygulamanın harici depolamayı (SD kart, dosyalar) okumasına izin verir. Özel fotoğrafları, belgeleri ve medyaları ifşa edebilir."
+                },
+                "remediation": "Limit access. Review if background operations can be avoided."
+            },
+            {
+                "title": "Moderate Permission: WRITE_EXTERNAL_STORAGE",
+                "desc": "The app requests access to: android.permission.WRITE_EXTERNAL_STORAGE.\nTR: Uygulama erişim izni istiyor: android.permission.WRITE_EXTERNAL_STORAGE.",
+                "details": {
+                    "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                    "level": "Dangerous",
+                    "risk_score": 6,
+                    "category": "Storage",
+                    "desc_en": "Allows the app to write to external storage. Can alter, create, or delete user files.",
+                    "desc_tr": "Uygulamanın harici depolamaya yazmasına izin verir. Kullanıcı dosyalarını değiştirebilir, oluşturabilir veya silebilir."
+                },
+                "remediation": "Limit access. Review if background operations can be avoided."
+            },
+            {
+                "title": "Configuration Issue: android:allowBackup",
+                "desc": "Backup enabled. App data can be extracted via ADB backup tool, leading to local data leakage.\nTR: Yedekleme aktif. Uygulama verileri ADB backup ile dışarı çekilebilir, yerel veri sızıntısına yol açabilir.",
+                "details": {
+                    "attribute": "android:allowBackup",
+                    "value": "true",
+                    "risk_score": 4,
+                    "category": "DataSafety",
+                    "desc_en": "Backup enabled. App data can be extracted via ADB backup tool, leading to local data leakage.",
+                    "desc_tr": "Yedekleme aktif. Uygulama verileri ADB backup ile dışarı çekilebilir, yerel veri sızıntısına yol açabilir."
+                },
+                "remediation": "Evaluate data safety risks associated with android:allowBackup."
+            },
+            {
+                "title": "Web Deep Link Handler: https://socialnet.com",
+                "desc": "Activity .ui.DeepLinkActivity handles web deep links which can trigger app functions via links.",
+                "details": {
+                    "activity": ".ui.DeepLinkActivity",
+                    "scheme": "https",
+                    "host": "socialnet.com",
+                    "raw_filter": "<intent-filter xmlns:android=\"http://schemas.android.com/apk/res/android\">\n                <action android:name=\"android.intent.action.VIEW\" />\n                <category android:name=\"android.intent.category.DEFAULT\" />\n                <category android:name=\"android.intent.category.BROWSABLE\" />\n                \n                <data android:scheme=\"socialnet\" />\n                <data android:scheme=\"https\" android:host=\"socialnet.com\" />\n            </intent-filter>"
+                },
+                "remediation": "Validate all incoming intent data parameters before processing. Implement App Links."
+            },
+            {
+                "title": "Exported Service with Permission",
+                "desc": "The component .services.PushNotificationService is exported and requires permission 'android.permission.BIND_JOB_SERVICE' to access.\nTR: .services.PushNotificationService bileşeni dışa aktarılmış ve erişim için 'android.permission.BIND_JOB_SERVICE' izni gerektiriyor.",
+                "details": {
+                    "name": ".services.PushNotificationService",
+                    "type": "service",
+                    "exported": true,
+                    "permission": "android.permission.BIND_JOB_SERVICE",
+                    "implicit_export": false
+                },
+                "remediation": "Ensure this permission has a Signature or System level to block third-party access."
+            }
+        ],
+        "low": [
+            {
+                "title": "Normal Permission: INTERNET",
+                "desc": "The app requests: android.permission.INTERNET.\nTR: Uygulama izin istiyor: android.permission.INTERNET.",
+                "details": {
+                    "name": "android.permission.INTERNET",
+                    "level": "Normal",
+                    "risk_score": 3,
+                    "category": "Network",
+                    "desc_en": "Allows the app to open network sockets. Essential for internet but enables data exfiltration.",
+                    "desc_tr": "Uygulamanın ağ bağlantıları açmasına izin verir. İnternet erişimi için temel izindir fakat çalınan verilerin dışarı sızdırılmasını sağlar."
+                },
+                "remediation": "Normal permission. No action required."
+            },
+            {
+                "title": "Normal Permission: ACCESS_NETWORK_STATE",
+                "desc": "The app requests: android.permission.ACCESS_NETWORK_STATE.\nTR: Uygulama izin istiyor: android.permission.ACCESS_NETWORK_STATE.",
+                "details": {
+                    "name": "android.permission.ACCESS_NETWORK_STATE",
+                    "level": "Normal",
+                    "risk_score": 1,
+                    "category": "NetworkState",
+                    "desc_en": "Allows the app to view the status of all network connections.",
+                    "desc_tr": "Uygulamanın ağ bağlantılarının durumunu görmesine izin verir."
+                },
+                "remediation": "Normal permission. No action required."
+            },
+            {
+                "title": "Custom Scheme Deep Link: socialnet://",
+                "desc": "Activity .ui.DeepLinkActivity handles custom URI scheme: socialnet://.",
+                "details": {
+                    "activity": ".ui.DeepLinkActivity",
+                    "scheme": "socialnet",
+                    "host": "socialnet.com",
+                    "raw_filter": "<intent-filter xmlns:android=\"http://schemas.android.com/apk/res/android\">\n                <action android:name=\"android.intent.action.VIEW\" />\n                <category android:name=\"android.intent.category.DEFAULT\" />\n                <category android:name=\"android.intent.category.BROWSABLE\" />\n                \n                <data android:scheme=\"socialnet\" />\n                <data android:scheme=\"https\" android:host=\"socialnet.com\" />\n            </intent-filter>"
+                },
+                "remediation": "Ensure no sensitive actions (like transactions) are triggered directly from URL parameters without authentication."
+            }
+        ]
+    }
+}
